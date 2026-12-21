@@ -118,3 +118,6 @@ html{scroll-padding-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .notice a{white-space:nowrap}@media(max-width:760px){.hero>img{height:250px;object-position:86% center}.hero:after{background:linear-gradient(transparent 95px,#10221aca 175px,var(--g) 250px)}}
+
+/* Linked treatment names make every detail page discoverable. */
+.service-detail{text-decoration:underline;text-decoration-color:#b18b50;text-decoration-thickness:1px;text-underline-offset:4px}.service-detail:hover,.service-detail:focus-visible{color:#845e28}
