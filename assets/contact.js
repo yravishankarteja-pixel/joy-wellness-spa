@@ -17,11 +17,18 @@ document.addEventListener('click',function(e){
  const name=a.dataset.placement==='appointments'?(book.dataset.treatment||''):(a.dataset.treatment||'');
  const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'none';
  const placement=a.dataset.placement;
- window.dataLayer.push({
-  event:method+'_click',
+ const eventName=method+'_click';
+ const params={
   contact_method:method,
   cta_location:placement,
   treatment_name:name||'none',
   cta_id:placement+'_'+method+'_'+slug
- });
+ };
+ // Route each contact intent once to the validated GA4 destination.
+ // Do not also add a GTM GA4 event tag for these same events.
+ if(typeof window.gtag==='function'){
+  window.gtag('event',eventName,{...params,send_to:'G-29D15RF5SM'});
+ }else{
+  window.dataLayer.push({event:eventName,...params});
+ }
 });
